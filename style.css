@@ -1,0 +1,349 @@
+/* ======== GLOBAL STYLES & VARIABLES ======== */
+
+/* Define color palettes for light and dark modes */
+:root {
+    --bg-color-light: #f4f7f6;
+    --text-color-light: #333;
+    --card-bg-light: #ffffff;
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --nav-bg-light: #ffffff;
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+    --bg-color-dark: #1a1a1a;
+    --text-color-dark: #f0f0f0;
+    --card-bg-dark: #2c2c2c;
+    --nav-bg-dark: #222222;
+}
+
+/* Apply light mode by default */
+body {
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Apply dark mode when .dark-mode class is present */
+body.dark-mode {
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-dark);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+h1, h2, h3 {
+    margin-bottom: 1rem;
+}
+
+/* ======== NAVIGATION (FLEXBOX) ======== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--nav-bg-light);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode nav {
+    background-color: var(--nav-bg-dark);
+}
+
+nav .logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: inherit; /* Inherits from body (light/dark) */
+}
+
+nav .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav .nav-links a {
+    font-weight: 500;
+}
+
+/* ======== THEME TOGGLE BUTTON ======== */
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: inherit;
+}
+
+/* By default, show moon (light mode), hide sun */
+.theme-toggle .fa-sun {
+    display: none;
+}
+.theme-toggle .fa-moon {
+    display: inline;
+}
+
+/* In dark mode, hide moon, show sun */
+body.dark-mode .theme-toggle .fa-sun {
+    display: inline;
+}
+body.dark-mode .theme-toggle .fa-moon {
+    display: none;
+}
+
+/* ======== HERO SECTION (FLEXBOX) ======== */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero h1 .highlight {
+    color: var(--primary-color);
+}
+
+.hero h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+/* Typing effect cursor */
+#typing-effect {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+.typed-cursor {
+    font-size: 2rem;
+    color: var(--text-color-light);
+}
+body.dark-mode .typed-cursor {
+    color: var(--text-color-dark);
+}
+
+.hero .subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+body.dark-mode .hero .subtitle {
+    color: #aaa;
+}
+
+/* ======== RESUME BUTTON ======== */
+.btn-resume {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-resume:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-resume i {
+    margin-right: 0.5rem;
+}
+
+
+/* ======== PROJECTS SECTION (GRID) ======== */
+.projects {
+    padding: 4rem 2rem;
+}
+
+.projects h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.project-grid {
+    display: grid;
+    /* Create 3 columns of equal size */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: var(--card-bg-light);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+body.dark-mode .project-card {
+    background-color: var(--card-bg-dark);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ======== FOOTER & CONTACT FORM ======== */
+footer {
+    text-align: center;
+    padding: 4rem 2rem; /* More padding for the form */
+    background-color: var(--card-bg-light);
+    margin-top: 2rem;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode footer {
+    background-color: var(--nav-bg-dark);
+}
+
+footer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-subtitle {
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+    color: #666;
+}
+body.dark-mode .contact-subtitle {
+    color: #aaa;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background-color: var(--card-bg-dark);
+    color: var(--text-color-dark);
+    border-color: #444;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 1rem;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.copyright {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: #888;
+}
+body.dark-mode .copyright {
+    color: #777;
+}
+
+
+/* ======== RESPONSIVENESS (MEDIA QUERIES) ======== */
+
+@media (max-width: 900px) {
+    /* Stack project cards on medium screens */
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Stack everything on small screens */
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+}

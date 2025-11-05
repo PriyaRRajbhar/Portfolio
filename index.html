@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriyaRajbhar - Portfolio</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <a href="#">PRIYA RAJBHAR</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+        </button>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span class="highlight">Priya Rajbhar</span></h1>
+            <h2>I'm a <span id="typing-effect"></span></h2>
+            <p class="subtitle">I build modern, responsive, and engaging web experiences.</p>
+            
+            <a href="./Resume/Priya Rajbhar - Resume.pdf" class="btn-resume" download="Priya Rajbhar.pdf">
+                <i class="
+                fa-solid fa-download"></i> Download Resume
+            </a>
+        </div>
+    </header>
+
+    <section id="projects" class="projects">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Trivago UI Clone</h3>
+                <p>Using Html, CSS UI of Trivago</p>
+                <a href="https://priyarrajbhar.github.io/trivago-home-page-clone/">View Project &rarr;</a>
+            </div>
+            <div class="project-card">
+                <h3>OBYS Agency Clone</h3>
+                <p>A brief description of this amazing project. It uses Javascript and GSAP, locomotive.</p>
+                <a href="https://priyarrajbhar.github.io/Obys-Agency-Clone/"> View Project &rarr;</a>
+            </div>
+            <div class="project-card">
+                <h3>Music Website</h3>
+                <p>I have made where UI is design on FIGMA. It features a complex API integration.</p>
+                <a href="Music Website">View Project &rarr;</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contact">
+        <h2>Contact Me</h2>
+        <p class="contact-subtitle">I'd love to hear from you. Let's connect!</p>
+        
+        <form class="contact-form" action="https://formspree.io/f/your-unique-id" method="POST">
+            
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">Connect</button>
+        </form>
+        
+        <p class="copyright">&copy; 2025 Priya Rajbhar. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
